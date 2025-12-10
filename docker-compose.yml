@@ -1,0 +1,19 @@
+services:
+  db:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: nestdb
+      MYSQL_USER: nest
+      MYSQL_PASSWORD: nestpass
+    volumes:
+      - ./seed.sql:/docker-entrypoint-initdb.d/seed.sql
+  app:
+    build: .
+    depends_on: [db]
+    ports: ["3310:3310"]
+    environment:
+      DB_HOST: db
+      DB_USERNAME: nest
+      DB_PASSWORD: nestpass
+      DB_DATABASE: nestdb
